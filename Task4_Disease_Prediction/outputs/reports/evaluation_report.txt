@@ -1,0 +1,90 @@
+==================================================================
+        TASK 4: DISEASE PREDICTION - MODEL EVALUATION REPORT
+==================================================================
+
+MODEL: LogisticRegression
+--------------------------------------------------
+  Accuracy       : 0.7869
+  Precision      : 0.7778
+  Recall         : 0.8485
+  Specificity    : 0.7143
+  F1-Score       : 0.8116
+  ROC-AUC        : 0.8810
+
+Detailed Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.80      0.71      0.75        28
+           1       0.78      0.85      0.81        33
+
+    accuracy                           0.79        61
+   macro avg       0.79      0.78      0.78        61
+weighted avg       0.79      0.79      0.79        61
+
+==================================================================
+
+MODEL: RandomForest
+--------------------------------------------------
+  Accuracy       : 0.7869
+  Precision      : 0.8125
+  Recall         : 0.7879
+  Specificity    : 0.7857
+  F1-Score       : 0.8000
+  ROC-AUC        : 0.8571
+
+Detailed Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.76      0.79      0.77        28
+           1       0.81      0.79      0.80        33
+
+    accuracy                           0.79        61
+   macro avg       0.79      0.79      0.79        61
+weighted avg       0.79      0.79      0.79        61
+
+==================================================================
+
+MODEL: SupportVectorMachine
+--------------------------------------------------
+  Accuracy       : 0.7705
+  Precision      : 0.7714
+  Recall         : 0.8182
+  Specificity    : 0.7143
+  F1-Score       : 0.7941
+  ROC-AUC        : 0.8420
+
+Detailed Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.77      0.71      0.74        28
+           1       0.77      0.82      0.79        33
+
+    accuracy                           0.77        61
+   macro avg       0.77      0.77      0.77        61
+weighted avg       0.77      0.77      0.77        61
+
+==================================================================
+
+MODEL: KNearestNeighbors
+--------------------------------------------------
+  Accuracy       : 0.7869
+  Precision      : 0.7778
+  Recall         : 0.8485
+  Specificity    : 0.7143
+  F1-Score       : 0.8116
+  ROC-AUC        : 0.8377
+
+Detailed Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.80      0.71      0.75        28
+           1       0.78      0.85      0.81        33
+
+    accuracy                           0.79        61
+   macro avg       0.79      0.78      0.78        61
+weighted avg       0.79      0.79      0.79        61
+
+==================================================================
+
+BEST PERFORMING MODEL ARCHITECTURE: RandomForest
+Targeting high recall & ROC-AUC for early medical intervention.

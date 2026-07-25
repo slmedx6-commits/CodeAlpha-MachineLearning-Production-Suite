@@ -1,0 +1,34 @@
+{
+    "LogisticRegression": {
+        "Accuracy": 0.7868852459016393,
+        "Precision": 0.7777777777777778,
+        "Recall": 0.8484848484848485,
+        "Specificity": 0.7142857142857143,
+        "F1-Score": 0.8115942028985508,
+        "ROC-AUC": 0.8809523809523809
+    },
+    "RandomForest": {
+        "Accuracy": 0.7868852459016393,
+        "Precision": 0.8125,
+        "Recall": 0.7878787878787878,
+        "Specificity": 0.7857142857142857,
+        "F1-Score": 0.8,
+        "ROC-AUC": 0.8571428571428571
+    },
+    "SupportVectorMachine": {
+        "Accuracy": 0.7704918032786885,
+        "Precision": 0.7714285714285715,
+        "Recall": 0.8181818181818182,
+        "Specificity": 0.7142857142857143,
+        "F1-Score": 0.7941176470588235,
+        "ROC-AUC": 0.841991341991342
+    },
+    "KNearestNeighbors": {
+        "Accuracy": 0.7868852459016393,
+        "Precision": 0.7777777777777778,
+        "Recall": 0.8484848484848485,
+        "Specificity": 0.7142857142857143,
+        "F1-Score": 0.8115942028985508,
+        "ROC-AUC": 0.8376623376623378
+    }
+}

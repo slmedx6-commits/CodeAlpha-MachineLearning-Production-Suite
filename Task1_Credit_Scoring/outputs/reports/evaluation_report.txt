@@ -1,0 +1,28 @@
+==================================================
+   CREDIT SCORING MODEL PERFORMANCE REPORT
+==================================================
+Champion Model Architecture: Logistic Regression
+
+Key Performance Metrics:
+- Accuracy:            93.33%
+- Precision (Default): 89.38%
+- Recall (Default):    92.66%
+- F1-Score:            0.9099
+- ROC-AUC Score:       0.9843
+
+Financial Risk Diagnostics:
+- Gini Coefficient:    0.9687
+- KS-Statistic:        0.8900
+- Optimal Cutoff:      0.3567
+
+Detailed Classification Report:
+                 precision    recall  f1-score   support
+
+Good Credit (0)       0.96      0.94      0.95       191
+    Default (1)       0.89      0.93      0.91       109
+
+       accuracy                           0.93       300
+      macro avg       0.93      0.93      0.93       300
+   weighted avg       0.93      0.93      0.93       300
+
+==================================================
