@@ -65,6 +65,27 @@ weighted avg       0.77      0.77      0.77        61
 
 ==================================================================
 
+MODEL: XGBoost_Classifier
+--------------------------------------------------
+  Accuracy       : 0.7541
+  Precision      : 0.7647
+  Recall         : 0.7879
+  Specificity    : 0.7143
+  F1-Score       : 0.7761
+  ROC-AUC        : 0.8452
+
+Detailed Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.74      0.71      0.73        28
+           1       0.76      0.79      0.78        33
+
+    accuracy                           0.75        61
+   macro avg       0.75      0.75      0.75        61
+weighted avg       0.75      0.75      0.75        61
+
+==================================================================
+
 MODEL: KNearestNeighbors
 --------------------------------------------------
   Accuracy       : 0.7869

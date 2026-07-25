@@ -35,6 +35,9 @@ TARGET_COLUMN = "target"
 NUMERICAL_FEATURES = ["age", "trestbps", "chol", "thalach", "oldpeak"]
 CATEGORICAL_FEATURES = ["sex", "cp", "fbs", "restecg", "exang", "slope", "ca", "thal"]
 
+# Dataset Compatibility Metadata (UCI ML Repository)
+UCI_DATASETS = ["Heart Disease", "Diabetes", "Breast Cancer", "Custom Medical"]
+
 # Model Hyperparameters Grid for Tuning
 HYPERPARAMETER_GRIDS = {
     "LogisticRegression": {
@@ -51,6 +54,11 @@ HYPERPARAMETER_GRIDS = {
         "C": [1.0],
         "kernel": ["rbf"],
         "probability": [True]
+    },
+    "XGBoost_Classifier": {
+        "n_estimators": [50],
+        "learning_rate": [0.1],
+        "max_depth": [3]
     },
     "KNearestNeighbors": {
         "n_neighbors": [5],

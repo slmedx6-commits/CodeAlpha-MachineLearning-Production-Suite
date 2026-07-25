@@ -49,6 +49,11 @@ MODEL_GRIDS = {
         "solver": ["lbfgs"],
         "max_iter": [500],
     },
+    "Decision Tree": {
+        "max_depth": [5, 10],
+        "min_samples_split": [2, 5],
+        "criterion": ["gini", "entropy"],
+    },
     "Random Forest": {
         "n_estimators": [50],
         "max_depth": [5, 10],

@@ -86,16 +86,21 @@ class CreditDataPreprocessor:
         X = df.drop(columns=[target_col])
         y = df[target_col].values
 
-        # Determine split strategy
-        is_classification = len(np.unique(y)) <= 20
-        stratify_arg = y if is_classification else None
+        n_samples = len(df)
+        if n_samples < 10:
+            X_train_raw, X_test_raw, y_train, y_test = X, X, y, y
+        else:
+            is_classification = len(np.unique(y)) <= 20
+            class_counts = pd.Series(y).value_counts()
+            can_stratify = is_classification and (class_counts.min() >= 2)
+            stratify_arg = y if can_stratify else None
 
-        X_train_raw, X_test_raw, y_train, y_test = train_test_split(
-            X, y,
-            test_size=config.TEST_SIZE,
-            random_state=config.RANDOM_STATE,
-            stratify=stratify_arg
-        )
+            X_train_raw, X_test_raw, y_train, y_test = train_test_split(
+                X, y,
+                test_size=config.TEST_SIZE,
+                random_state=config.RANDOM_STATE,
+                stratify=stratify_arg
+            )
 
         self.preprocessor = self.build_pipeline()
         X_train_scaled = self.preprocessor.fit_transform(X_train_raw)

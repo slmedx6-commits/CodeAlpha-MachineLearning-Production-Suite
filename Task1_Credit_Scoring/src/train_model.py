@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 from typing import Dict, Any, Tuple
 
+from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
@@ -19,6 +20,7 @@ class CreditModelTrainer:
     def __init__(self):
         self.models = {
             "Logistic Regression": LogisticRegression(random_state=config.RANDOM_STATE),
+            "Decision Tree": DecisionTreeClassifier(random_state=config.RANDOM_STATE),
             "Random Forest": RandomForestClassifier(random_state=config.RANDOM_STATE),
             "Gradient Boosting": GradientBoostingClassifier(random_state=config.RANDOM_STATE),
         }
@@ -34,10 +36,20 @@ class CreditModelTrainer:
         Trains and tunes all candidate models using 5-fold Stratified Cross-Validation.
         Returns evaluation metrics dictionary.
         """
-        cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=config.RANDOM_STATE)
+        n_samples = len(y_train)
+        min_class_count = pd.Series(y_train).value_counts().min() if len(np.unique(y_train)) <= 20 else n_samples
+        n_splits = max(2, min(5, n_samples, min_class_count))
+
+        if min_class_count >= n_splits:
+            cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=config.RANDOM_STATE)
+        else:
+            cv = n_splits
+
         results = {}
 
         print("[TRAIN] Starting Candidate Model Training & Hyperparameter Tuning...")
+
+        scoring_metric = "roc_auc" if (n_samples >= 20 and len(np.unique(y_train)) == 2) else "accuracy"
 
         for name, model in self.models.items():
             print(f"\n--- Tuning {name} ---")
@@ -45,24 +57,24 @@ class CreditModelTrainer:
                 estimator=model,
                 param_grid=self.param_grids[name],
                 cv=cv,
-                scoring="roc_auc",
+                scoring=scoring_metric,
                 n_jobs=1,
                 verbose=0,
             )
             grid_search.fit(X_train, y_train)
 
-            best_cv_auc = grid_search.best_score_
+            best_cv_score = float(grid_search.best_score_) if not np.isnan(grid_search.best_score_) else 0.0
             results[name] = {
                 "best_estimator": grid_search.best_estimator_,
                 "best_params": grid_search.best_params_,
-                "best_cv_auc": best_cv_auc,
+                "best_cv_score": best_cv_score,
             }
 
-            print(f"  Best 5-Fold CV ROC-AUC: {best_cv_auc:.4f}")
+            print(f"  Best 5-Fold CV Score: {best_cv_score:.4f}")
             print(f"  Best Hyperparameters: {grid_search.best_params_}")
 
-            if best_cv_auc > self.best_score:
-                self.best_score = best_cv_auc
+            if self.best_model is None or best_cv_score > self.best_score:
+                self.best_score = best_cv_score
                 self.best_model_name = name
                 self.best_model = grid_search.best_estimator_
 

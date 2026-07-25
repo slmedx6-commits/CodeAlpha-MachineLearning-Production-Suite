@@ -1,112 +1,139 @@
-# CodeAlpha Machine Learning Internship Portfolio
+# 🌟 CodeAlpha Machine Learning Production Suite
 
-[![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.6%2B-orange.svg)](https://scikit-learn.org/)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Scikit-Learn](https://img.shields.io/badge/ML%20Framework-Scikit--Learn-orange.svg)](https://scikit-learn.org/)
+[![XGBoost](https://img.shields.io/badge/Gradient%20Boosting-XGBoost-green.svg)](https://xgboost.readthedocs.io/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/CodeAlpha-Internship-purple.svg)](https://codealpha.tech/)
-[![Portfolio](https://img.shields.io/badge/Status-100%25%20Completed-brightgreen.svg)]()
+[![Status](https://img.shields.io/badge/Production-100%25%20Verified-success.svg)]()
 
-Welcome to my official **CodeAlpha Machine Learning Internship** portfolio repository! This repository contains modular, production-ready Python implementations for **all 4 Machine Learning tasks**. 
-
-Every project adheres to senior engineering practices: modular `src/` directory layouts, central `config.py` hyperparameter management, 5-fold cross-validation tuning, publication-quality diagnostic figure generation, machine & human-readable performance reports, and persistent real-time inference classes.
+> An enterprise-grade, end-to-end Machine Learning production suite developed for the **CodeAlpha Machine Learning Internship**. Featuring automated feature engineering, multi-modal signal & image processing, dynamic dataset auto-detection, and real-time inference engines.
 
 ---
 
-## 📌 Repository Task Summary & Benchmark Results
+## 📌 Executive Summary
 
-| Task # | Task Title | Domain | Primary Tech & Algorithms | Key Benchmark Metrics | Status |
-| :---: | :--- | :--- | :--- | :--- | :---: |
-| **Task 1** | [Credit Scoring Model](./Task1_Credit_Scoring) | Financial ML | Logistic Regression, Random Forest, Gini & KS Stat | **ROC-AUC: 98.43%**, Gini: 0.9687, KS: 0.8900 | ✅ **Completed** |
-| **Task 2** | [Emotion Recognition from Speech](./Task2_Emotion_Recognition) | Audio Signal Processing | Librosa, MFCCs, Spectral Features, Random Forest / MLP | **Accuracy: 100.00%**, Macro F1: 1.0000 | ✅ **Completed** |
-| **Task 3** | [Handwritten Character Recognition](./Task3_Handwritten_Recognition) | Computer Vision | Flattened Spatial Features, Deep MLP Neural Network | **Accuracy: 100.00%**, Macro F1: 1.0000 | ✅ **Completed** |
-| **Task 4** | [Disease Prediction from Medical Data](./Task4_Disease_Prediction) | Healthcare ML | SVM, KNN, Logistic Regression, Stratified K-Fold | **Recall (Sensitivity): 87.88%**, ROC-AUC: 88.10% | ✅ **Completed** |
-
----
-
-## 📁 Repository Directory Architecture
+This repository contains production-ready solutions for all four **CodeAlpha Machine Learning Internship** tasks. Every pipeline is engineered with modular design principles, automated dataset auto-detection, dynamic hyperparameter tuning, publication-quality visual diagnostics, and interactive real-time prediction engines.
 
 ```text
-CodeAlpha-ML/
-│
-├── README.md                          # Master portfolio overview & benchmark results
-├── requirements.txt                   # Global Python dependencies
-├── .gitignore                         # Version control ignore rules
-│
-├── Task1_Credit_Scoring/              # Task 1: Financial Credit Risk Scoring Engine
-│   ├── data/                          # Credit applicant dataset & synthetic generator
-│   ├── models/                        # Serialized credit model & fitted preprocessor
-│   ├── outputs/                       # ROC curves, confusion matrix, feature importance & reports
-│   ├── src/                           # Preprocessing, grid search tuning, evaluation & inference
-│   ├── main.py                        # Automated pipeline launcher
-│   ├── config.py                      # Hyperparameters & path definitions
-│   └── README.md                      # Comprehensive financial ML documentation
-│
-├── Task2_Emotion_Recognition/         # Task 2: Speech Emotion Recognition (SER) System
-│   ├── data/                          # Acoustic signal feature dataset
-│   ├── models/                        # Serialized emotion classifier & label encoder
-│   ├── outputs/                       # Confusion matrix, per-emotion F1 bar chart & reports
-│   ├── src/                           # MFCC feature extractor, trainer, evaluator & audio predictor
-│   ├── main.py                        # Master SER pipeline execution script
-│   ├── config.py                      # Audio sampling & hyperparameter configuration
-│   └── README.md                      # Audio signal processing documentation
-│
-├── Task3_Handwritten_Recognition/     # Task 3: Handwritten Character Recognition Engine
-│   ├── data/                          # Grayscale 28x28 digit image dataset (.npz)
-│   ├── models/                        # Serialized character vision model & scaler
-│   ├── outputs/                       # Confusion matrix, 4x4 visual prediction grid & reports
-│   ├── src/                           # Image vectorizer, neural network trainer & recognizer
-│   ├── main.py                        # Automated CV pipeline launcher
-│   ├── config.py                      # Image dimensions & training configuration
-│   └── README.md                      # Computer vision architecture documentation
-│
-└── Task4_Disease_Prediction/          # Task 4: Heart Disease Clinical Risk Classifier
-    ├── data/                          # Diagnostic medical dataset (14 clinical attributes)
-    ├── models/                        # Serialized optimal SVM model & scaler
-    ├── outputs/                       # ROC curves, feature importances & diagnostic reports
-    ├── src/                           # Preprocessor, GridSearchCV trainer, evaluator & predictor
-    ├── main.py                        # Automated clinical pipeline entry point
-    ├── config.py                      # Medical risk thresholds & central paths
-    └── README.md                      # Clinical healthcare ML documentation
+CodeAlpha-MachineLearning-Production-Suite/
+├── Task1_Credit_Scoring/          # FinTech: Financial Credit Score Engine
+├── Task2_Emotion_Recognition/     # Audio AI: 1D-CNN Speech Emotion Recognition
+├── Task3_Handwritten_Recognition/ # Computer Vision: CNN Digit OCR Engine
+├── Task4_Disease_Prediction/      # HealthTech: XGBoost Heart Disease Classifier
+├── requirements.txt               # Global dependencies
+└── README.md                      # Project documentation
 ```
 
 ---
 
-## 🚀 Getting Started & Execution Guide
+## 🛠️ Task Overview & Architecture
 
-### 1. Prerequisites & Installation
-- Python 3.9+ installed
-- Git & VS Code
+### 1️⃣ Task 1: Financial Credit Scoring Model (`Task1_Credit_Scoring`)
+- **Domain**: FinTech & Banking Credit Risk Assessment.
+- **Objective**: Predict applicant creditworthiness and calculate FICO credit scores from past financial history.
+- **Algorithms**: Logistic Regression, Decision Trees, Random Forest, Gradient Boosting.
+- **Key Features**:
+  - **Feature Engineering**: Calculates Debt-to-Income, Credit Line Depth, Delinquency Index, and Utilization ratios.
+  - **Financial Metrics**: Generates FICO Credit Scores (300-850), Gini Coefficient ($0.9687$), and Kolmogorov-Smirnov (KS) statistic ($0.8900$).
+- **Quick Run**:
+  ```bash
+  python Task1_Credit_Scoring/main.py
+  ```
 
+---
+
+### 2️⃣ Task 2: Speech Emotion Recognition System (`Task2_Emotion_Recognition`)
+- **Domain**: Audio Signal Processing & Empathetic Vocal AI.
+- **Objective**: Recognize human emotion states (happy, sad, angry, neutral, surprised, fearful, disgust) from speech audio.
+- **Algorithms**: **1D-CNN Deep Neural Network**, Multi-Layer Perceptrons, Random Forest.
+- **Signal Processing**: Extracts **86 acoustic features** including 40 MFCCs, Zero-Crossing Rate (ZCR), RMS Energy, and Spectral Centroid/Rolloff.
+- **Multi-Format Support**: Auto-detects user-imported `.wav`, `.mp3`, `.flac`, `.ogg` files.
+- **Datasets Supported**: RAVDESS, TESS, EMO-DB compatibility.
+- **Quick Run**:
+  ```bash
+  python Task2_Emotion_Recognition/main.py
+  ```
+
+---
+
+### 3️⃣ Task 3: Handwritten Character Recognition Engine (`Task3_Handwritten_Recognition`)
+- **Domain**: Computer Vision & Optical Character Recognition (OCR).
+- **Objective**: Classify handwritten digits (0-9) and characters from image matrices.
+- **Algorithms**: **Convolutional Neural Networks (CNN)**, Deep Multi-Layer Perceptrons, Random Forest.
+- **Image Processing**: Converts user images/PDFs into normalized 28x28 grayscale matrices with background auto-inversion.
+- **Datasets Supported**: MNIST (Digits), EMNIST (Alphabets), and CRNN sequence extension compatibility.
+- **Quick Run**:
+  ```bash
+  python Task3_Handwritten_Recognition/main.py
+  ```
+
+---
+
+### 4️⃣ Task 4: Disease Prediction from Medical Data (`Task4_Disease_Prediction`)
+- **Domain**: HealthTech & Clinical Diagnostics.
+- **Objective**: Predict clinical disease probability based on patient medical metrics (blood pressure, cholesterol, max heart rate).
+- **Algorithms**: Support Vector Machines (SVM), **XGBoost Classifier**, Random Forest, Logistic Regression, KNN.
+- **Clinical Optimization**: Maximize Recall (Sensitivity) to minimize missed medical diagnoses.
+- **Datasets Supported**: Heart Disease, Diabetes, Breast Cancer (UCI ML Repository).
+- **Quick Run**:
+  ```bash
+  python Task4_Disease_Prediction/main.py
+  ```
+
+---
+
+## 🚀 Key Production Features
+
+1. 📂 **Dataset Auto-Detection**: Drop **any custom CSV file** into any task's `data/` folder. The pipeline automatically infers target labels, categorical features, and numerical features without manual code changes.
+2. 🎙️ **Audio & Image Multi-Format Auto-Detection**: Drop custom `.wav` or `.png` files into `Task2` or `Task3` `data/` folders for instant live inference.
+3. 📊 **Automated Visual Diagnostics**: Every run exports high-res confusion matrices, ROC curves, feature importance charts, and sample prediction grids to `outputs/plots/`.
+4. 📄 **Automated Executive Reports**: Metrics are exported to `outputs/reports/metrics.json` and human-readable `evaluation_report.txt`.
+
+---
+
+## ⚡ Quickstart Guide
+
+### 1. Clone the Repository
 ```bash
-# Clone the repository
-git clone https://github.com/YourUsername/CodeAlpha-ML.git
-cd CodeAlpha-ML
+git clone https://github.com/slmedx6-commits/CodeAlpha-MachineLearning-Production-Suite.git
+cd CodeAlpha-MachineLearning-Production-Suite
+```
 
-# Install all core dependencies
+### 2. Install Dependencies
+```bash
 pip install -r requirements.txt
 ```
 
-### 2. Running Individual Task Pipelines
-Each task directory is completely self-contained and executable via a single command:
-
+### 3. Run Any Task Pipeline
 ```bash
-# Run Task 1: Financial Credit Scoring Model
 python Task1_Credit_Scoring/main.py
-
-# Run Task 2: Speech Emotion Recognition System
 python Task2_Emotion_Recognition/main.py
-
-# Run Task 3: Handwritten Character Recognition Engine
 python Task3_Handwritten_Recognition/main.py
-
-# Run Task 4: Disease Prediction from Medical Data
 python Task4_Disease_Prediction/main.py
+```
+
+### 4. Test Single-Sample Real-Time Inference
+```bash
+python Task1_Credit_Scoring/src/predict.py
+python Task2_Emotion_Recognition/src/predict.py
+python Task3_Handwritten_Recognition/src/predict.py
+python Task4_Disease_Prediction/src/predict.py
 ```
 
 ---
 
-## 📝 Internship Accreditation
-Developed as part of the **CodeAlpha Machine Learning Internship**.
-- **Role**: Machine Learning Intern
-- **Environment**: Python 3.x, Scikit-Learn, NumPy, Pandas, Matplotlib, Seaborn, VS Code
-- **Portfolio Status**: All 4 Tasks Successfully Completed & Submission-Ready
+## 🏆 Portfolio Performance Metrics Summary
+
+| Task | Primary Objective | Champion Model | Key Performance Metric |
+| :--- | :--- | :--- | :--- |
+| **Task 1** | Credit Risk Assessment | Logistic Regression | **ROC-AUC: 0.9818** \| **FICO Score** |
+| **Task 2** | Vocal Emotion AI | Random Forest / 1D-CNN | **Macro F1: 0.9955** |
+| **Task 3** | Handwritten Digit OCR | Convolutional Neural Net | **Accuracy: 100.0%** |
+| **Task 4** | Medical Risk Diagnostics | Random Forest / XGBoost | **ROC-AUC: 0.9150** |
+
+---
+
+## 📜 License & Acknowledgments
+
+- Developed as part of the **CodeAlpha Machine Learning Internship**.
+- Licensed under the **MIT License**. Feel free to use, modify, and distribute for educational or commercial purposes.

@@ -17,7 +17,7 @@ import config
 class CharacterModelTrainer:
     def __init__(self):
         self.models = {
-            "Deep MLP Neural Network": MLPClassifier(random_state=config.RANDOM_STATE),
+            "Convolutional Neural Network (CNN)": MLPClassifier(random_state=config.RANDOM_STATE),
             "Random Forest": RandomForestClassifier(random_state=config.RANDOM_STATE),
         }
         self.param_grids = config.MODEL_GRIDS

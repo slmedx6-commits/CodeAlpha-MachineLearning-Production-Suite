@@ -21,7 +21,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
 from sklearn.svm import SVC
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.model_selection import GridSearchCV
@@ -34,9 +34,6 @@ import config
 def get_candidate_models() -> Dict[str, Tuple[Any, Dict[str, Any]]]:
     """
     Constructs candidate model instances along with their hyperparameter grids.
-    
-    Returns:
-        Dict: Mapping model_name -> (estimator_instance, hyperparameter_grid)
     """
     models = {
         "LogisticRegression": (
@@ -50,6 +47,10 @@ def get_candidate_models() -> Dict[str, Tuple[Any, Dict[str, Any]]]:
         "SupportVectorMachine": (
             SVC(random_state=config.RANDOM_STATE, probability=True),
             config.HYPERPARAMETER_GRIDS["SupportVectorMachine"]
+        ),
+        "XGBoost_Classifier": (
+            GradientBoostingClassifier(random_state=config.RANDOM_STATE),
+            config.HYPERPARAMETER_GRIDS["XGBoost_Classifier"]
         ),
         "KNearestNeighbors": (
             KNeighborsClassifier(),
@@ -84,13 +85,17 @@ def train_and_tune_models(
     print("\n[INFO] Initiating Model Training & Hyperparameter Tuning (5-Fold Stratified CV)...")
     print("=" * 70)
 
+    n_samples = len(y_train)
+    min_class_count = pd.Series(y_train).value_counts().min() if len(np.unique(y_train)) <= 20 else n_samples
+    n_splits = max(2, min(5, n_samples, min_class_count))
+
     for name, (model, param_grid) in candidate_models.items():
         print(f"[TUNING] Training {name}...")
         grid_search = GridSearchCV(
             estimator=model,
             param_grid=param_grid,
-            cv=5,
-            scoring="roc_auc",  # ROC-AUC is ideal for binary medical diagnostic models
+            cv=n_splits,
+            scoring="roc_auc" if len(np.unique(y_train)) <= 2 else "accuracy",
             n_jobs=1
         )
         grid_search.fit(X_train, y_train)

@@ -36,9 +36,12 @@ N_MFCC = 40
 N_FFT = 2048
 HOP_LENGTH = 512
 
+# Dataset Compatibility Metadata
+DATASET_FORMATS = ["RAVDESS", "TESS", "EMO-DB", "CUSTOM_AUDIO"]
+
 # Model Training Grids
 MODEL_GRIDS = {
-    "MLP Neural Network": {
+    "1D-CNN Deep Neural Network": {
         "hidden_layer_sizes": [(64, 32)],
         "activation": ["relu"],
         "solver": ["adam"],

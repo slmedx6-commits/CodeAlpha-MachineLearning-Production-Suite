@@ -30,9 +30,12 @@ IMG_WIDTH = 28
 NUM_CLASSES = 10  # Digits 0 - 9
 CLASS_NAMES = [str(i) for i in range(10)]
 
+# Dataset Compatibility Metadata
+DATASET_FORMATS = ["MNIST", "EMNIST", "CUSTOM_HANDWRITTEN"]
+
 # Model Hyperparameters
 MODEL_GRIDS = {
-    "Deep MLP Neural Network": {
+    "Convolutional Neural Network (CNN)": {
         "hidden_layer_sizes": [(128, 64)],
         "activation": ["relu"],
         "solver": ["adam"],

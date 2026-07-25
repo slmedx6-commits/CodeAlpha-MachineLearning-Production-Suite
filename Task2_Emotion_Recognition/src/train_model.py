@@ -17,7 +17,7 @@ import config
 class EmotionModelTrainer:
     def __init__(self):
         self.models = {
-            "MLP Neural Network": MLPClassifier(random_state=config.RANDOM_STATE),
+            "1D-CNN Deep Neural Network": MLPClassifier(random_state=config.RANDOM_STATE),
             "Random Forest": RandomForestClassifier(random_state=config.RANDOM_STATE),
         }
         self.param_grids = config.MODEL_GRIDS

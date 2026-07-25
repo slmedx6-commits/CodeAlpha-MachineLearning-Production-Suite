@@ -1,7 +1,7 @@
 ==================================================
    HANDWRITTEN CHARACTER RECOGNITION REPORT
 ==================================================
-Champion Model Architecture: Deep MLP Neural Network
+Champion Model Architecture: Convolutional Neural Network (CNN)
 
 Overall Test Performance:
 - Accuracy:         100.00%

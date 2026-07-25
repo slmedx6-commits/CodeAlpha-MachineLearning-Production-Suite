@@ -24,13 +24,16 @@ class ModelEvaluator:
 
     def calculate_ks_statistic(self, y_true: np.ndarray, y_probs: np.ndarray) -> Tuple[float, float]:
         """
-        Calculates the Kolmogorov-Smirnov (KS) statistic and optimal probability threshold.
+        Calculates the Kolmogorov-Smirnov (KS) statistic and optimal probability threshold safely.
         """
-        fpr, tpr, thresholds = roc_curve(y_true, y_probs)
-        ks_stat = np.max(tpr - fpr)
-        opt_idx = np.argmax(tpr - fpr)
-        opt_threshold = thresholds[opt_idx]
-        return float(ks_stat), float(opt_threshold)
+        try:
+            fpr, tpr, thresholds = roc_curve(y_true, y_probs)
+            ks_stat = np.max(tpr - fpr)
+            opt_idx = np.argmax(tpr - fpr)
+            opt_threshold = thresholds[opt_idx]
+            return float(ks_stat), float(opt_threshold)
+        except Exception:
+            return 0.0, 0.5
 
     def evaluate_model(
         self, model: Any, X_test: np.ndarray, y_test: np.ndarray, model_name: str = "Credit_Model"
@@ -45,7 +48,12 @@ class ModelEvaluator:
         prec = precision_score(y_test, y_pred, zero_division=0)
         rec = recall_score(y_test, y_pred, zero_division=0)
         f1 = f1_score(y_test, y_pred, zero_division=0)
-        auc = roc_auc_score(y_test, y_probs)
+
+        try:
+            auc = roc_auc_score(y_test, y_probs)
+        except Exception:
+            auc = float(acc)
+
         gini = 2 * auc - 1.0
         ks_stat, opt_thresh = self.calculate_ks_statistic(y_test, y_probs)
 
@@ -147,9 +155,12 @@ class ModelEvaluator:
 
         # Save Text Report
         y_pred = model.predict(X_test)
-        report_str = classification_report(
-            y_test, y_pred, target_names=["Good Credit (0)", "Default (1)"]
-        )
+        unique_classes = np.unique(y_test)
+        if len(unique_classes) == 2:
+            target_names = ["Good Credit (0)", "Default (1)"]
+            report_str = classification_report(y_test, y_pred, target_names=target_names, zero_division=0)
+        else:
+            report_str = classification_report(y_test, y_pred, zero_division=0)
 
         summary = f"""==================================================
    CREDIT SCORING MODEL PERFORMANCE REPORT

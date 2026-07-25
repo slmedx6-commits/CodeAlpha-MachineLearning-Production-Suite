@@ -100,15 +100,21 @@ def preprocess_data(
     y = df_clean[target_col]
     feature_names = list(X.columns)
     
-    is_stratified = len(np.unique(y)) <= 20
-    stratify_arg = y if is_stratified else None
+    n_samples = len(df_clean)
+    if n_samples < 10:
+        X_train, X_test, y_train, y_test = X, X, y, y
+    else:
+        is_stratified = len(np.unique(y)) <= 20
+        class_counts = pd.Series(y).value_counts()
+        can_stratify = is_stratified and (class_counts.min() >= 2)
+        stratify_arg = y if can_stratify else None
 
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y,
-        test_size=test_size,
-        random_state=random_state,
-        stratify=stratify_arg
-    )
+        X_train, X_test, y_train, y_test = train_test_split(
+            X, y,
+            test_size=test_size,
+            random_state=random_state,
+            stratify=stratify_arg
+        )
     
     print(f"[INFO] Stratified train-test split complete.")
     print(f"       Train set size: {X_train.shape[0]} samples")

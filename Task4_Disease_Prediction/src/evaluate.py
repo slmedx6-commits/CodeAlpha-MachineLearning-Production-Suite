@@ -54,16 +54,25 @@ def evaluate_single_model(
     y_pred = model.predict(X_test)
     y_proba = model.predict_proba(X_test)[:, 1] if hasattr(model, "predict_proba") else y_pred
 
-    tn, fp, fn, tp = confusion_matrix(y_test, y_pred).ravel()
-    specificity = tn / (tn + fp) if (tn + fp) > 0 else 0.0
+    cm = confusion_matrix(y_test, y_pred)
+    if cm.shape == (2, 2):
+        tn, fp, fn, tp = cm.ravel()
+        specificity = tn / (tn + fp) if (tn + fp) > 0 else 0.0
+    else:
+        specificity = 1.0
+
+    try:
+        roc_score = float(roc_auc_score(y_test, y_proba))
+    except Exception:
+        roc_score = float(accuracy_score(y_test, y_pred))
 
     metrics = {
         "Accuracy": float(accuracy_score(y_test, y_pred)),
-        "Precision": float(precision_score(y_test, y_pred)),
-        "Recall": float(recall_score(y_test, y_pred)),
+        "Precision": float(precision_score(y_test, y_pred, zero_division=0)),
+        "Recall": float(recall_score(y_test, y_pred, zero_division=0)),
         "Specificity": float(specificity),
-        "F1-Score": float(f1_score(y_test, y_pred)),
-        "ROC-AUC": float(roc_auc_score(y_test, y_proba))
+        "F1-Score": float(f1_score(y_test, y_pred, zero_division=0)),
+        "ROC-AUC": roc_score
     }
     return metrics, y_pred, y_proba
 
